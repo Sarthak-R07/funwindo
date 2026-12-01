@@ -1,0 +1,47 @@
+{
+  "name": "funwindo",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "postinstall": "prisma generate",
+    "db:generate": "prisma generate",
+    "db:sync": "node scripts/db-sync-pglite.mjs",
+    "db:seed": "tsx prisma/seed.ts"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "0.6.1",
+    "@prisma/adapter-pg": "7.10.1",
+    "@prisma/client": "7.10.1",
+    "jose": "6.2.19",
+    "jsqr": "^1.4.0",
+    "lucide-react": "^1.85.0",
+    "next": "16.4.6",
+    "pdf-lib": "^1.17.1",
+    "pg": "^8.23.1",
+    "pglite-prisma-adapter": "0.7.2",
+    "qrcode": "1.5.4",
+    "razorpay": "2.9.8",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.1",
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^24.0.0",
+    "@types/pg": "^8.23.1",
+    "@types/qrcode": "^1.5.6",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "prisma": "7.10.1",
+    "tailwindcss": "^4.3.5",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3",
+    "vitest": "5.1.2"
+  }
+}

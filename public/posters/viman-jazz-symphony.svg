@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" fill="none" role="img" aria-label="Aurum Jazz and Live Symphony Viman Nagar NYE 2027 Poster">
+  <defs>
+    <linearGradient id="bg-viman" x1="0" y1="0" x2="1200" y2="800" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1A1038" />
+      <stop offset="55%" stop-color="#090F24" />
+      <stop offset="100%" stop-color="#1A1038" />
+    </linearGradient>
+    <radialGradient id="spotlight-viman" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(600 350) scale(360)">
+      <stop offset="0%" stop-color="#E2B74B" stop-opacity="0.34" />
+      <stop offset="65%" stop-color="#1D4ED8" stop-opacity="0.12" />
+      <stop offset="100%" stop-color="#090F24" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <rect width="1200" height="800" fill="url(#bg-viman)" />
+  <rect width="1200" height="800" fill="url(#spotlight-viman)" />
+
+  <!-- Vinyl / Acoustic Brass Rings -->
+  <circle cx="600" cy="350" r="240" stroke="#E2B74B" stroke-opacity="0.22" stroke-width="1.5" />
+  <circle cx="600" cy="350" r="200" stroke="#E2B74B" stroke-opacity="0.45" stroke-width="2" />
+  <circle cx="600" cy="350" r="160" stroke="#F97316" stroke-opacity="0.55" stroke-width="1.5" />
+  <circle cx="600" cy="350" r="120" fill="#090F24" stroke="#E2B74B" stroke-width="2.5" />
+
+  <!-- Acoustic Sine Waves -->
+  <path d="M120 350C210 240 290 460 380 350C470 240 530 460 600 350C670 240 730 460 820 350C910 240 990 460 1080 350" stroke="#E2B74B" stroke-width="3" stroke-linecap="round" />
+  <path d="M120 350C210 430 290 270 380 350C470 430 530 270 600 350C670 430 730 270 820 350C910 430 990 270 1080 350" stroke="#93C5FD" stroke-opacity="0.65" stroke-width="2" stroke-linecap="round" />
+
+  <!-- Center Gold Baton Star -->
+  <circle cx="600" cy="350" r="26" fill="#F97316" />
+  <circle cx="600" cy="350" r="10" fill="#FFF7ED" />
+
+  <line x1="160" y1="590" x2="1040" y2="590" stroke="#E2B74B" stroke-opacity="0.55" stroke-width="2" />
+  <text x="600" y="652" text-anchor="middle" fill="#E2B74B" font-family="Georgia, serif" font-size="20" letter-spacing="8">VIMAN NAGAR AMPHITHEATRE • PUNE</text>
+  <text x="600" y="714" text-anchor="middle" fill="#FFFFFF" font-family="Georgia, serif" font-size="46" font-weight="bold" letter-spacing="2">AURUM JAZZ SYMPHONY</text>
+</svg>

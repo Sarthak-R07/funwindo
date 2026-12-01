@@ -1,0 +1,66 @@
+@import "tailwindcss";
+
+:root {
+  --fw-navy: #090f24;
+  --fw-plum: #1a1038;
+  --fw-blue: #1d4ed8;
+  --fw-orange: #f97316;
+  --fw-gold: #e2b74b;
+  --fw-surface: #ffffff;
+  --fw-surface-muted: #f8fafc;
+  --fw-ink: #0f172a;
+  --fw-ink-light: #f8fafc;
+}
+
+@theme inline {
+  --font-display: var(--font-display), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-sans), system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", Roboto, sans-serif;
+
+  --color-fw-navy: var(--fw-navy);
+  --color-fw-plum: var(--fw-plum);
+  --color-fw-blue: var(--fw-blue);
+  --color-fw-orange: var(--fw-orange);
+  --color-fw-gold: var(--fw-gold);
+  --color-fw-surface: var(--fw-surface);
+  --color-fw-surface-muted: var(--fw-surface-muted);
+  --color-fw-ink: var(--fw-ink);
+  --color-fw-ink-light: var(--fw-ink-light);
+}
+
+html {
+  overflow-x: clip;
+  scroll-behavior: smooth;
+}
+
+body {
+  overflow-x: clip;
+  background-color: var(--fw-surface);
+  color: var(--fw-ink);
+  font-family: var(--font-sans);
+  text-rendering: optimizeLegibility;
+}
+
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--fw-orange);
+  outline-offset: 2px;
+}
+
+.fw-tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.fw-campaign-backdrop {
+  background-color: var(--fw-navy);
+  background-image:
+    radial-gradient(
+      ellipse 80% 55% at 50% 0%,
+      rgba(26, 16, 56, 0.92) 0%,
+      rgba(9, 15, 36, 0.98) 70%
+    ),
+    radial-gradient(
+      circle at 85% 15%,
+      rgba(226, 183, 75, 0.08) 0%,
+      transparent 42%
+    );
+}

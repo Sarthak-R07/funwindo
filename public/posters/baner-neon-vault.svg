@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" fill="none" role="img" aria-label="Neon Vault Afterdark Baner NYE 2027 Poster">
+  <defs>
+    <linearGradient id="bg-baner" x1="0" y1="0" x2="1200" y2="800" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#090F24" />
+      <stop offset="100%" stop-color="#1A1038" />
+    </linearGradient>
+    <linearGradient id="beam-blue" x1="600" y1="100" x2="320" y2="600" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3B82F6" stop-opacity="0.7" />
+      <stop offset="100%" stop-color="#1D4ED8" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="beam-orange" x1="600" y1="100" x2="880" y2="600" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F97316" stop-opacity="0.7" />
+      <stop offset="100%" stop-color="#F97316" stop-opacity="0" />
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="800" fill="url(#bg-baner)" />
+
+  <!-- Laser stage beams -->
+  <polygon points="600,90 180,580 420,580" fill="url(#beam-blue)" />
+  <polygon points="600,90 780,580 1020,580" fill="url(#beam-orange)" />
+
+  <!-- Concentric Neon Vault Squares -->
+  <rect x="350" y="130" width="500" height="420" rx="28" stroke="#1D4ED8" stroke-width="3" stroke-opacity="0.8" />
+  <rect x="395" y="165" width="410" height="350" rx="22" stroke="#F97316" stroke-width="2.5" stroke-opacity="0.85" />
+  <rect x="440" y="200" width="320" height="280" rx="18" stroke="#E2B74B" stroke-width="2" />
+
+  <!-- DJ Equalizer Bars -->
+  <g fill="#FFFFFF" fill-opacity="0.9">
+    <rect x="495" y="340" width="14" height="90" rx="7" fill="#3B82F6" />
+    <rect x="525" y="290" width="14" height="140" rx="7" fill="#93C5FD" />
+    <rect x="555" y="255" width="14" height="175" rx="7" fill="#E2B74B" />
+    <rect x="585" y="230" width="14" height="200" rx="7" fill="#FFFFFF" />
+    <rect x="615" y="265" width="14" height="165" rx="7" fill="#F97316" />
+    <rect x="645" y="305" width="14" height="125" rx="7" fill="#E2B74B" />
+    <rect x="675" y="350" width="14" height="80" rx="7" fill="#3B82F6" />
+  </g>
+
+  <line x1="160" y1="580" x2="1040" y2="580" stroke="#E2B74B" stroke-opacity="0.6" stroke-width="2" />
+  <text x="600" y="648" text-anchor="middle" fill="#93C5FD" font-family="Georgia, serif" font-size="20" letter-spacing="8">BANER HIGH STREET • PUNE</text>
+  <text x="600" y="712" text-anchor="middle" fill="#FFFFFF" font-family="Georgia, serif" font-size="48" font-weight="bold" letter-spacing="2">NEON VAULT AFTERDARK</text>
+</svg>

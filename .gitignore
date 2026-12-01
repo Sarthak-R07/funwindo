@@ -1,0 +1,26 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.*
+
+# Next.js
+.next/
+out/
+build/
+
+# Environment & local secrets
+.env
+.env*.local
+
+# Local PGlite database & test artifacts
+prisma/pglite-data/
+prisma/pglite-test*/
+*.tsbuildinfo
+next-env.d.ts
+playwright-report/
+test-results/
+
+# Logs & OS
+npm-debug.log*
+.DS_Store
+Thumbs.db

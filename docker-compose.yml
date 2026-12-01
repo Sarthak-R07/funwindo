@@ -1,0 +1,21 @@
+services:
+  funwindo_db:
+    image: postgres:16-alpine
+    container_name: funwindo_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: funwindo
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-changeme_local_postgres}
+      POSTGRES_DB: funwindo
+    ports:
+      - "5432:5432"
+    volumes:
+      - funwindo_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U funwindo -d funwindo"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  funwindo_pgdata:

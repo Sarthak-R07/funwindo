@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" fill="none" role="img" aria-label="Galaxia Midnight Gala Koregaon Park NYE 2027 Poster">
+  <defs>
+    <linearGradient id="bg-galaxia" x1="0" y1="0" x2="1200" y2="800" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#090F24" />
+      <stop offset="52%" stop-color="#1A1038" />
+      <stop offset="100%" stop-color="#090F24" />
+    </linearGradient>
+    <radialGradient id="orb-galaxia" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(600 360) rotate(90) scale(340 460)">
+      <stop offset="0%" stop-color="#1D4ED8" stop-opacity="0.65" />
+      <stop offset="55%" stop-color="#F97316" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#090F24" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="gold-galaxia" x1="250" y1="120" x2="950" y2="680" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E2B74B" />
+      <stop offset="50%" stop-color="#FFF3C4" />
+      <stop offset="100%" stop-color="#F97316" />
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="800" fill="url(#bg-galaxia)" />
+  <rect width="1200" height="800" fill="url(#orb-galaxia)" />
+
+  <!-- Architectural portal rings -->
+  <circle cx="600" cy="370" r="290" stroke="#E2B74B" stroke-opacity="0.24" stroke-width="1.5" />
+  <circle cx="600" cy="370" r="232" stroke="#93C5FD" stroke-opacity="0.28" stroke-width="1.5" stroke-dasharray="6 10" />
+  <circle cx="600" cy="370" r="170" stroke="url(#gold-galaxia)" stroke-width="2.5" />
+
+  <!-- Midnight FunWindo Portal Arch Silhouette -->
+  <path d="M475 560V345C475 275.964 530.964 220 600 220C669.036 220 725 275.964 725 345V560H475Z" fill="#090F24" fill-opacity="0.88" stroke="#E2B74B" stroke-width="2" />
+  <path d="M515 560V365C515 318.056 553.056 280 600 280C646.944 280 685 318.056 685 365V560H515Z" fill="#1D4ED8" fill-opacity="0.35" stroke="#3B82F6" stroke-opacity="0.65" stroke-width="1.5" />
+  <path d="M535 560V465C535 429.101 564.101 400 600 400C635.899 400 665 429.101 665 465V560H535Z" fill="#F97316" fill-opacity="0.82" />
+
+  <!-- Starlight sparkles -->
+  <path d="M600 112L606 134L628 140L606 146L600 168L594 146L572 140L594 134L600 112Z" fill="#E2B74B" />
+  <circle cx="230" cy="180" r="3" fill="#FFF7ED" fill-opacity="0.85" />
+  <circle cx="960" cy="210" r="4" fill="#E2B74B" fill-opacity="0.9" />
+  <circle cx="310" cy="610" r="2.5" fill="#93C5FD" fill-opacity="0.8" />
+  <circle cx="890" cy="590" r="3.5" fill="#F97316" fill-opacity="0.85" />
+  <circle cx="185" cy="430" r="2" fill="#E2B74B" fill-opacity="0.7" />
+  <circle cx="1015" cy="410" r="2.5" fill="#FFF7ED" fill-opacity="0.7" />
+
+  <!-- Geometric floor grid -->
+  <line x1="120" y1="560" x2="1080" y2="560" stroke="#E2B74B" stroke-opacity="0.55" stroke-width="2" />
+  <line x1="200" y1="620" x2="1000" y2="620" stroke="#93C5FD" stroke-opacity="0.18" stroke-width="1" />
+
+  <!-- Editorial Crest Typography -->
+  <text x="600" y="654" text-anchor="middle" fill="#E2B74B" font-family="Georgia, serif" font-size="20" letter-spacing="8">KOREGAON PARK • PUNE</text>
+  <text x="600" y="714" text-anchor="middle" fill="#FFFFFF" font-family="Georgia, serif" font-size="48" font-weight="bold" letter-spacing="2">GALAXIA NYE 2027</text>
+</svg>

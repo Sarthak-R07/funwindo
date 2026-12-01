@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" fill="none" role="img" aria-label="Velvet Pulse Terrace Wakad NYE 2027 Poster">
+  <defs>
+    <linearGradient id="bg-wakad" x1="0" y1="0" x2="1200" y2="800" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#090F24" />
+      <stop offset="48%" stop-color="#1A1038" />
+      <stop offset="100%" stop-color="#1D4ED8" stop-opacity="0.42" />
+    </linearGradient>
+    <radialGradient id="glow-wakad" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(600 320) scale(340)">
+      <stop offset="0%" stop-color="#F97316" stop-opacity="0.45" />
+      <stop offset="55%" stop-color="#E2B74B" stop-opacity="0.18" />
+      <stop offset="100%" stop-color="#090F24" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <rect width="1200" height="800" fill="#090F24" />
+  <rect width="1200" height="800" fill="url(#bg-wakad)" />
+  <rect width="1200" height="800" fill="url(#glow-wakad)" />
+
+  <!-- Twin Champagne Arches -->
+  <path d="M350 560V320C350 181.929 461.929 70 600 70C738.071 70 850 181.929 850 320V560" stroke="#E2B74B" stroke-opacity="0.35" stroke-width="2" />
+  <path d="M410 560V335C410 230.066 495.066 145 600 145C704.934 145 790 230.066 790 335V560" stroke="#F97316" stroke-width="3" />
+  <path d="M470 560V350C470 278.203 528.203 220 600 220C671.797 220 730 278.203 730 350V560" fill="#090F24" fill-opacity="0.72" stroke="#93C5FD" stroke-opacity="0.55" stroke-width="2" />
+
+  <!-- Champagne Effervescence Bubbles -->
+  <circle cx="560" cy="390" r="14" fill="#E2B74B" fill-opacity="0.85" />
+  <circle cx="635" cy="340" r="20" fill="#F97316" fill-opacity="0.85" />
+  <circle cx="595" cy="275" r="11" fill="#FFF7ED" fill-opacity="0.9" />
+  <circle cx="655" cy="430" r="9" fill="#93C5FD" fill-opacity="0.85" />
+  <circle cx="545" cy="465" r="8" fill="#E2B74B" fill-opacity="0.7" />
+  <circle cx="600" cy="495" r="16" fill="#E2B74B" fill-opacity="0.55" />
+
+  <line x1="150" y1="560" x2="1050" y2="560" stroke="#E2B74B" stroke-opacity="0.6" stroke-width="2" />
+  <text x="600" y="644" text-anchor="middle" fill="#E2B74B" font-family="Georgia, serif" font-size="20" letter-spacing="8">WAKAD SKY TERRACE • PUNE</text>
+  <text x="600" y="710" text-anchor="middle" fill="#FFFFFF" font-family="Georgia, serif" font-size="48" font-weight="bold" letter-spacing="2">VELVET PULSE TERRACE</text>
+</svg>
