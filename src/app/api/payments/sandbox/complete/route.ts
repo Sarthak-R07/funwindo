@@ -10,11 +10,12 @@ import {
   confirmPaymentAndIssueTickets,
   failOrCancelPayment,
 } from "@/lib/booking-service";
-import { getEnv } from "@/lib/env";
+import { getEnv, isShowcasePreviewMode } from "@/lib/env";
 import { SandboxTestAdapter } from "@/lib/payments/sandbox";
 import prisma from "@/lib/prisma";
 import { verifyAccessToken } from "@/lib/qr-token";
 import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
+import { completeShowcaseSandboxOrder } from "@/lib/showcase-server";
 
 export const dynamic = "force-dynamic";
 
@@ -56,6 +57,24 @@ export async function POST(request: Request) {
   try {
     const { gatewayOrderId, accessToken, simulateAction, reason } =
       sandboxCompleteSchema.parse(parsedJson.data);
+
+    if (isShowcasePreviewMode()) {
+      const showcaseResult = completeShowcaseSandboxOrder({
+        gatewayOrderId,
+        accessToken,
+        simulateAction,
+      });
+      if (!showcaseResult) {
+        return NextResponse.json(
+          { ok: false, code: "FORBIDDEN", error: "Invalid booking access token" },
+          { status: 403 },
+        );
+      }
+      if (!showcaseResult.ok) {
+        return NextResponse.json(showcaseResult, { status: 200 });
+      }
+      return NextResponse.json(showcaseResult, { status: 200 });
+    }
 
     const payment = await prisma.payment.findUnique({
       where: { gatewayOrderId },

@@ -330,7 +330,7 @@ export default async function HomePage() {
             </Link>
           </div>
 
-          {data.hasSampleListings && (
+          {false && data.hasSampleListings && (
             <div className="mt-6 flex items-start gap-3 rounded-2xl border border-amber-200 bg-amber-50/75 p-4 text-xs leading-relaxed text-amber-950 sm:text-sm">
               <Info
                 className="mt-0.5 h-4 w-4 shrink-0 text-amber-700"

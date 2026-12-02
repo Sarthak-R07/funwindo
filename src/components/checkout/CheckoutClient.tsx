@@ -33,6 +33,7 @@ import {
   formatIstEventDate,
   formatIstTimeRange,
   parseCheckoutItemsParam,
+  resolvePublicAssetUrl,
   type CheckoutDraftSelection,
   type PublicListingDetail,
   type PublicOptionSummary,
@@ -888,7 +889,11 @@ export function CheckoutClient({ policies }: CheckoutClientProps) {
             <div className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
               <div className="flex items-start gap-3.5 border-b border-slate-100 pb-4">
                 <img
-                  src={listing.posterUrl || "/posters/kopa-nye-galaxia.svg"}
+                  src={
+                    resolvePublicAssetUrl(
+                      listing.posterUrl || "/posters/kopa-nye-galaxia.svg",
+                    ) ?? undefined
+                  }
                   alt={listing.title}
                   className="h-16 w-24 shrink-0 rounded-xl border border-slate-200 object-cover"
                 />

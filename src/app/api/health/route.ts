@@ -1,10 +1,21 @@
 import { NextResponse } from "next/server";
+import { isShowcasePreviewMode } from "@/lib/env";
 import { getPublicPaymentConfig } from "@/lib/payments";
 import prisma from "@/lib/prisma";
 
 export const dynamic = "force-dynamic";
 
 export async function GET() {
+  if (isShowcasePreviewMode()) {
+    return NextResponse.json({
+      ok: true,
+      status: "healthy",
+      database: "showcase-preview",
+      paymentMode: "sandbox",
+      gateway: "SANDBOX",
+      timestamp: new Date().toISOString(),
+    });
+  }
   try {
     await prisma.$queryRaw`SELECT 1 AS ok`;
     const paymentConfig = getPublicPaymentConfig();

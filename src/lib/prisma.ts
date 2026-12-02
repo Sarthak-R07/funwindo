@@ -1,10 +1,12 @@
 import fs from "node:fs";
+import { createRequire } from "node:module";
 import path from "node:path";
-import { PGlite } from "@electric-sql/pglite";
+import type { PGlite } from "@electric-sql/pglite";
 import { PrismaPg } from "@prisma/adapter-pg";
-import { PrismaPGlite } from "pglite-prisma-adapter";
 import pg from "pg";
 import { PrismaClient } from "@/generated/prisma/client";
+
+const require = createRequire(import.meta.url);
 
 type GlobalPrismaStore = typeof globalThis & {
   __funwindoPrisma?: PrismaClient;
@@ -36,6 +38,10 @@ function isPgliteUrl(url: string): boolean {
 }
 
 function createPgliteDriver(databaseUrl: string): PGlite {
+  const { PGlite: PGliteCtor } = require("@electric-sql/pglite") as {
+    PGlite: new (dataDir?: string) => PGlite;
+  };
+
   const target =
     databaseUrl === "memory://"
       ? "memory://"
@@ -47,7 +53,7 @@ function createPgliteDriver(databaseUrl: string): PGlite {
     target === "memory://" ||
     target === ":memory:"
   ) {
-    return new PGlite();
+    return new PGliteCtor();
   }
 
   const resolvedDir = path.isAbsolute(target)
@@ -55,7 +61,7 @@ function createPgliteDriver(databaseUrl: string): PGlite {
     : path.resolve(/*turbopackIgnore: true*/ process.cwd(), target);
 
   fs.mkdirSync(resolvedDir, { recursive: true });
-  return new PGlite(resolvedDir);
+  return new PGliteCtor(resolvedDir);
 }
 
 export function createPrismaInstance(explicitUrl?: string): {
@@ -67,8 +73,15 @@ export function createPrismaInstance(explicitUrl?: string): {
 
   if (isPgliteUrl(databaseUrl)) {
     const pglite = createPgliteDriver(databaseUrl);
+    const { PrismaPGlite } = require("pglite-prisma-adapter") as {
+      PrismaPGlite: new (client: PGlite) => unknown;
+    };
     const adapter = new PrismaPGlite(pglite);
-    const client = new PrismaClient({ adapter });
+    const client = new PrismaClient({
+      adapter: adapter as NonNullable<
+        ConstructorParameters<typeof PrismaClient>[0]["adapter"]
+      >,
+    });
     return { client, pglite };
   }
 

@@ -1,6 +1,8 @@
 import { NextResponse } from "next/server";
 import { handleApiError } from "@/lib/api-helpers";
+import { isShowcasePreviewMode } from "@/lib/env";
 import prisma from "@/lib/prisma";
+import { SHOWCASE_POLICIES } from "@/lib/showcase-data";
 
 export const dynamic = "force-dynamic";
 
@@ -8,6 +10,23 @@ export async function GET(request: Request) {
   try {
     const url = new URL(request.url);
     const keyParam = url.searchParams.get("key")?.trim().toUpperCase();
+
+    if (isShowcasePreviewMode()) {
+      if (keyParam) {
+        const policy = SHOWCASE_POLICIES[keyParam];
+        if (!policy) {
+          return NextResponse.json(
+            { ok: false, code: "POLICY_NOT_FOUND", error: "Policy not found" },
+            { status: 404 },
+          );
+        }
+        return NextResponse.json({ ok: true, policy });
+      }
+      return NextResponse.json({
+        ok: true,
+        policies: Object.values(SHOWCASE_POLICIES),
+      });
+    }
 
     if (keyParam) {
       const policy = await prisma.sitePolicy.findUnique({

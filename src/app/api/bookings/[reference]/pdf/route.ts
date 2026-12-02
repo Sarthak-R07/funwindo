@@ -5,9 +5,11 @@ import {
   handleApiError,
   rateLimitExceededResponse,
 } from "@/lib/api-helpers";
+import { isShowcasePreviewMode } from "@/lib/env";
 import prisma from "@/lib/prisma";
 import { verifyAccessToken } from "@/lib/qr-token";
 import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
+import { generateShowcasePdf } from "@/lib/showcase-server";
 import { generateBookingTicketsPdf } from "@/lib/ticket-pdf";
 
 export const dynamic = "force-dynamic";
@@ -40,6 +42,29 @@ export async function GET(
         },
         { status: 403 },
       );
+    }
+
+    if (isShowcasePreviewMode()) {
+      const pdfBytes = await generateShowcasePdf(cleanRef, rawToken);
+      if (!pdfBytes) {
+        return NextResponse.json(
+          {
+            ok: false,
+            code: "FORBIDDEN",
+            error: "Valid booking access token is required",
+          },
+          { status: 403 },
+        );
+      }
+      const safeFileName = `FunWindo-${cleanRef.replace(/[^A-Z0-9-]/gi, "")}.pdf`;
+      return new NextResponse(Buffer.from(pdfBytes), {
+        status: 200,
+        headers: {
+          "Content-Type": "application/pdf",
+          "Content-Disposition": `attachment; filename="${safeFileName}"`,
+          "Cache-Control": "private, no-store",
+        },
+      });
     }
 
     const booking = await prisma.booking.findUnique({

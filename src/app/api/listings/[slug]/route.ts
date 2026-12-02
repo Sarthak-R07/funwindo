@@ -6,7 +6,9 @@ import {
   getActiveReservedQuantities,
   releaseExpiredReservations,
 } from "@/lib/availability";
+import { isShowcasePreviewMode } from "@/lib/env";
 import prisma from "@/lib/prisma";
+import { SHOWCASE_LISTINGS } from "@/lib/showcase-data";
 
 export const dynamic = "force-dynamic";
 
@@ -22,6 +24,17 @@ export async function GET(
         { ok: false, error: "Listing slug is required" },
         { status: 400 },
       );
+    }
+
+    if (isShowcasePreviewMode()) {
+      const match = SHOWCASE_LISTINGS.find((l) => l.slug === cleanSlug);
+      if (!match) {
+        return NextResponse.json(
+          { ok: false, error: "Event listing not found" },
+          { status: 404 },
+        );
+      }
+      return NextResponse.json({ ok: true, listing: match });
     }
 
     const now = new Date();

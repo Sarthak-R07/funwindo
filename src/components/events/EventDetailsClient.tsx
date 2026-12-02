@@ -35,6 +35,7 @@ import {
   formatIstEventDate,
   formatIstTimeRange,
   getAvailabilityBadgeClasses,
+  resolvePublicAssetUrl,
   resolveVenueMapUrl,
   serializeCheckoutItemsParam,
   type PublicListingDetail,
@@ -178,7 +179,7 @@ export function EventDetailsClient({
   );
 
   const posterSrc = !posterFailed
-    ? listing.posterUrl || "/posters/kopa-nye-galaxia.svg"
+    ? resolvePublicAssetUrl(listing.posterUrl || "/posters/kopa-nye-galaxia.svg")
     : null;
 
   const updateOptionQuantity = (
@@ -354,15 +355,6 @@ export function EventDetailsClient({
                     {listing.availabilityLabel}
                   </span>
                 </div>
-
-                {listing.isSample && (
-                  <div className="absolute bottom-3 left-3">
-                    <span className="inline-flex items-center gap-1.5 rounded-full border border-[#E2B74B]/40 bg-[#090F24]/90 px-3 py-1 text-[11px] font-medium text-[#E2B74B] backdrop-blur-sm">
-                      <Info className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                      <span>Illustrative Sample Listing</span>
-                    </span>
-                  </div>
-                )}
               </div>
             </div>
 

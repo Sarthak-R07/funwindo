@@ -15,7 +15,15 @@ import type {
   PublicOptionSummary,
   PublicSubcategoryItem,
 } from "./catalog-types";
+import { isShowcasePreviewMode } from "./env";
 import prisma from "./prisma";
+import {
+  filterShowcaseListings,
+  SHOWCASE_EVENT_SUBCATEGORIES,
+  SHOWCASE_LISTINGS,
+  SHOWCASE_NAV_CATEGORIES,
+  SHOWCASE_POLICIES,
+} from "./showcase-data";
 
 export interface PublicCatalogFilters {
   city?: string | null;
@@ -176,6 +184,9 @@ function buildPublicOptionSummary(
 export async function getPublicNavigationCategories(): Promise<
   PublicCategoryNavItem[]
 > {
+  if (isShowcasePreviewMode()) {
+    return SHOWCASE_NAV_CATEGORIES;
+  }
   try {
     const [categories, groupedCounts] = await Promise.all([
       prisma.category.findMany({
@@ -226,6 +237,9 @@ export async function getPublicNavigationCategories(): Promise<
 export async function queryPublicListings(
   filters: PublicCatalogFilters = {},
 ): Promise<PublicCatalogQueryResult> {
+  if (isShowcasePreviewMode()) {
+    return filterShowcaseListings(filters);
+  }
   const now = new Date();
   await releaseExpiredReservations(prisma, now);
 
@@ -480,6 +494,19 @@ export async function queryPublicListings(
 }
 
 export async function getHomepageData() {
+  if (isShowcasePreviewMode()) {
+    const catalog = filterShowcaseListings({
+      categorySlug: "events",
+      sort: "recommended",
+    });
+    return {
+      categories: SHOWCASE_EVENT_SUBCATEGORIES,
+      featuredEvents: catalog.listings.slice(0, 10),
+      totalPublishedEvents: catalog.listings.length,
+      hasSampleListings: false,
+      localities: catalog.facets.localities,
+    };
+  }
   const [catalog, eventSubcategories, subcatCounts] = await Promise.all([
     queryPublicListings({
       categorySlug: "events",
@@ -553,6 +580,9 @@ export async function getSitePolicyByKey(
   if (!key) {
     return null;
   }
+  if (isShowcasePreviewMode()) {
+    return SHOWCASE_POLICIES[key] ?? null;
+  }
   const policy = await prisma.sitePolicy.findUnique({
     where: { key },
     select: {
@@ -576,6 +606,12 @@ export async function getSitePolicyByKey(
 export async function getAllSitePolicySummaries(): Promise<
   Array<{ key: string; title: string }>
 > {
+  if (isShowcasePreviewMode()) {
+    return Object.values(SHOWCASE_POLICIES).map((p) => ({
+      key: p.key,
+      title: p.title,
+    }));
+  }
   return prisma.sitePolicy.findMany({
     orderBy: { key: "asc" },
     select: {
@@ -595,6 +631,15 @@ export async function getSitePoliciesByKeys(
   );
   if (keys.length === 0) {
     return {};
+  }
+  if (isShowcasePreviewMode()) {
+    const result: Record<string, SitePolicyDto> = {};
+    for (const key of keys) {
+      if (SHOWCASE_POLICIES[key]) {
+        result[key] = SHOWCASE_POLICIES[key];
+      }
+    }
+    return result;
   }
   const rows = await prisma.sitePolicy.findMany({
     where: { key: { in: keys } },
@@ -623,6 +668,9 @@ export async function getPublishedListingDetailBySlug(
   const cleanSlug = slug.trim();
   if (!cleanSlug) {
     return null;
+  }
+  if (isShowcasePreviewMode()) {
+    return SHOWCASE_LISTINGS.find((l) => l.slug === cleanSlug) ?? null;
   }
 
   const now = new Date();
@@ -751,6 +799,31 @@ export async function getCategoryCatalogData(
   filters: Omit<PublicCatalogFilters, "categorySlug"> = {},
 ) {
   const cleanSlug = categorySlug.trim().toLowerCase();
+  if (isShowcasePreviewMode()) {
+    if (cleanSlug !== "events") {
+      return null;
+    }
+    const baseFacetsResult = filterShowcaseListings({ categorySlug: "events" });
+    const filteredResult = filterShowcaseListings({ ...filters, categorySlug: "events" });
+    return {
+      category: {
+        id: "cat-events",
+        slug: "events",
+        name: "Events & Celebrations",
+        description: "Pune New Year 2027 celebrations and live music showcases.",
+        icon: "sparkles",
+        bannerUrl: "/posters/kopa-nye-galaxia.svg",
+        defaultBookingType: "EVENT_TICKET",
+        isActive: true,
+        seoTitle: "Pune New Year 2027 Events | FunWindo",
+        seoDescription: "Discover Pune New Year 2027 parties and live music events.",
+        subcategories: SHOWCASE_EVENT_SUBCATEGORIES,
+      },
+      totalInCategory: baseFacetsResult.listings.length,
+      facets: baseFacetsResult.facets,
+      catalog: filteredResult,
+    };
+  }
   const category = await prisma.category.findUnique({
     where: { slug: cleanSlug },
     select: {
@@ -818,6 +891,20 @@ export async function getDestinationCatalogData(
     .replace(/-/g, " ");
   if (!normalizedInput) {
     return null;
+  }
+  if (isShowcasePreviewMode()) {
+    if (normalizedInput.toLowerCase() !== "pune") {
+      return null;
+    }
+    const baseCityCatalog = filterShowcaseListings({ city: "Pune" });
+    const filteredCityCatalog = filterShowcaseListings({ ...filters, city: "Pune" });
+    return {
+      cityName: "Pune",
+      totalInCity: baseCityCatalog.listings.length,
+      facets: baseCityCatalog.facets,
+      subcategories: SHOWCASE_EVENT_SUBCATEGORIES,
+      catalog: filteredCityCatalog,
+    };
   }
 
   const matchingCityRow = await prisma.listing.findFirst({

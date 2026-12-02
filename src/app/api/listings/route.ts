@@ -7,7 +7,9 @@ import {
   getActiveReservedQuantities,
   releaseExpiredReservations,
 } from "@/lib/availability";
+import { isShowcasePreviewMode } from "@/lib/env";
 import prisma from "@/lib/prisma";
+import { filterShowcaseListings } from "@/lib/showcase-data";
 
 export const dynamic = "force-dynamic";
 
@@ -48,6 +50,28 @@ export async function GET(request: Request) {
     const featuredParam = params.get("featured")?.trim().toLowerCase();
     const q = params.get("q")?.trim() || null;
     const sort = params.get("sort")?.trim() || "recommended";
+
+    if (isShowcasePreviewMode()) {
+      const showcase = filterShowcaseListings({
+        city,
+        locality,
+        categorySlug,
+        subcategorySlug,
+        ticketType: ticketTypeFilter,
+        minPricePaise,
+        maxPricePaise,
+        date: dateFilter,
+        featured: featuredParam === "true",
+        q,
+        sort,
+      });
+      return NextResponse.json({
+        ok: true,
+        listings: showcase.listings,
+        categories: showcase.categories,
+        facets: showcase.facets,
+      });
+    }
 
     const now = new Date();
     await releaseExpiredReservations(prisma, now);

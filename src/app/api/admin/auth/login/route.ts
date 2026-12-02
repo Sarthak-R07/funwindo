@@ -12,6 +12,7 @@ import {
   signAdminSessionToken,
   verifyPassword,
 } from "@/lib/auth";
+import { isShowcasePreviewMode } from "@/lib/env";
 import prisma from "@/lib/prisma";
 import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
 
@@ -42,6 +43,18 @@ export async function POST(request: Request) {
   }
 
   try {
+    if (isShowcasePreviewMode()) {
+      return NextResponse.json(
+        {
+          ok: false,
+          code: "PREVIEW_MODE",
+          error:
+            "Admin Console sign-in is paused in showcase preview mode. Connect PostgreSQL DATABASE_URL and AUTH_SECRET to enable staff login.",
+        },
+        { status: 503 },
+      );
+    }
+
     const { email, password } = loginSchema.parse(parsedJson.data);
     const normalizedEmail = email.toLowerCase();
 

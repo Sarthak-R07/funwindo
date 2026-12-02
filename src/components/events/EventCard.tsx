@@ -8,6 +8,7 @@ import {
   formatIstEventDate,
   formatIstTimeRange,
   getAvailabilityBadgeClasses,
+  resolvePublicAssetUrl,
   type PublicListingCardItem,
 } from "@/lib/catalog-types";
 import { formatInrFromPaise } from "@/lib/pricing";
@@ -21,7 +22,7 @@ export function EventCard({ listing, priority = false }: EventCardProps) {
   const [imageFailed, setImageFailed] = useState(false);
 
   const posterSrc = !imageFailed
-    ? listing.posterUrl || "/posters/kopa-nye-galaxia.svg"
+    ? resolvePublicAssetUrl(listing.posterUrl || "/posters/kopa-nye-galaxia.svg")
     : null;
 
   const badgeClass = getAvailabilityBadgeClasses(listing.availabilityLabel);
@@ -74,14 +75,6 @@ export function EventCard({ listing, priority = false }: EventCardProps) {
             {listing.subcategory?.name || listing.category.name}
           </span>
         </div>
-
-        {listing.isSample && (
-          <div className="absolute bottom-2.5 left-3">
-            <span className="inline-flex items-center rounded-full border border-[#E2B74B]/40 bg-[#090F24]/85 px-2.5 py-0.5 text-[11px] font-medium text-[#E2B74B] backdrop-blur-sm">
-              Sample Preview Listing
-            </span>
-          </div>
-        )}
       </Link>
 
       <div className="flex flex-1 flex-col p-4 sm:p-5">

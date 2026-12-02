@@ -431,3 +431,21 @@ export function getAvailabilityBadgeClasses(label: AvailabilityLabel): string {
       return "bg-slate-800/90 text-slate-200 border border-slate-500/40";
   }
 }
+
+export function resolvePublicAssetUrl(
+  rawUrl: string | null | undefined,
+): string | null {
+  if (!rawUrl) {
+    return null;
+  }
+  const basePath = (process.env.NEXT_PUBLIC_BASE_PATH ?? "").replace(/\/+$/, "");
+  if (
+    basePath &&
+    rawUrl.startsWith("/") &&
+    !rawUrl.startsWith(`${basePath}/`) &&
+    !rawUrl.startsWith("//")
+  ) {
+    return `${basePath}${rawUrl}`;
+  }
+  return rawUrl;
+}

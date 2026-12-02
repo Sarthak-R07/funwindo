@@ -4,6 +4,7 @@ import {
   BookingServiceError,
   failOrCancelPayment,
 } from "@/lib/booking-service";
+import { isShowcasePreviewMode } from "@/lib/env";
 import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
 
 export const dynamic = "force-dynamic";
@@ -61,6 +62,18 @@ export async function POST(request: Request) {
   }
 
   try {
+    if (isShowcasePreviewMode()) {
+      return NextResponse.json(
+        {
+          ok: true,
+          idempotent: true,
+          bookingReference: "SHOWCASE",
+          status: "FAILED",
+        },
+        { status: 200 },
+      );
+    }
+
     const result = await failOrCancelPayment(parsed.data);
     return NextResponse.json(result, { status: 200 });
   } catch (error) {

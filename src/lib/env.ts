@@ -186,23 +186,54 @@ export function getEnv(): AppEnv {
   return envConfig;
 }
 
+export function isShowcasePreviewMode(): boolean {
+  if (process.env.NEXT_PUBLIC_STATIC_SHOWCASE === "1") {
+    return true;
+  }
+  if (process.env.VITEST === "true") {
+    return false;
+  }
+  const hasExplicitDatabaseUrl = Boolean(process.env.DATABASE_URL?.trim());
+  const nodeEnv = resolveNodeEnv(process.env.NODE_ENV);
+  return !hasExplicitDatabaseUrl && nodeEnv === "production";
+}
+
+function getShowcasePreviewSecret(kind: "auth" | "qr"): string {
+  const seed =
+    process.env.VERCEL_PROJECT_ID?.trim() ||
+    process.env.VERCEL_URL?.trim() ||
+    "funwindo-showcase-preview";
+  return crypto
+    .createHmac("sha256", `funwindo-${kind}-showcase-preview-v1`)
+    .update(seed)
+    .digest("hex");
+}
+
 export function getAuthSecret(): string {
   const env = getEnv();
+  if (isShowcasePreviewMode() && !env.authSecret) {
+    return getShowcasePreviewSecret("auth");
+  }
   if (
     env.nodeEnv === "production" &&
+    !isShowcasePreviewMode() &&
     (PLACEHOLDER_SECRETS.has(env.authSecret) || env.authSecret.length < 32)
   ) {
     throw new Error(
       "AUTH_SECRET must be configured with at least 32 characters in production.",
     );
   }
-  return env.authSecret;
+  return env.authSecret || getEphemeralAuthSecret();
 }
 
 export function getQrSigningSecret(): string {
   const env = getEnv();
+  if (isShowcasePreviewMode() && !env.qrSigningSecret) {
+    return getShowcasePreviewSecret("qr");
+  }
   if (
     env.nodeEnv === "production" &&
+    !isShowcasePreviewMode() &&
     (PLACEHOLDER_SECRETS.has(env.qrSigningSecret) ||
       env.qrSigningSecret.length < 32)
   ) {
@@ -210,7 +241,7 @@ export function getQrSigningSecret(): string {
       "QR_SIGNING_SECRET must be configured with at least 32 characters in production.",
     );
   }
-  return env.qrSigningSecret;
+  return env.qrSigningSecret || getEphemeralQrSecret();
 }
 
 export function assertProductionSecrets(): void {

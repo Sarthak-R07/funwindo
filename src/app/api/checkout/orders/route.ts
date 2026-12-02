@@ -1,7 +1,9 @@
 import { NextResponse } from "next/server";
 import { BookingServiceError, createPendingOrder } from "@/lib/booking-service";
+import { isShowcasePreviewMode } from "@/lib/env";
 import { PricingValidationError } from "@/lib/pricing";
 import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
+import { createShowcaseOrder } from "@/lib/showcase-server";
 
 export const dynamic = "force-dynamic";
 
@@ -40,6 +42,10 @@ export async function POST(request: Request) {
   }
 
   try {
+    if (isShowcasePreviewMode()) {
+      const order = createShowcaseOrder(body as never);
+      return NextResponse.json({ ok: true, ...order }, { status: 201 });
+    }
     const order = await createPendingOrder(body as never);
     return NextResponse.json({ ok: true, ...order }, { status: 201 });
   } catch (error) {

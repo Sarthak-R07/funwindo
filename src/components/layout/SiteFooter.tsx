@@ -186,12 +186,6 @@ export function SiteFooter({ categories }: SiteFooterProps) {
           </p>
           <div className="flex flex-wrap items-center gap-4">
             <span>Koregaon Park, Pune · IST Support</span>
-            <Link
-              href="/admin"
-              className="text-slate-400 underline decoration-slate-600 underline-offset-2 transition hover:text-slate-200"
-            >
-              Admin &amp; Gate Staff
-            </Link>
           </div>
         </div>
       </div>

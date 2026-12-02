@@ -80,7 +80,7 @@ export function TrackingConsentBanner() {
         </Script>
       )}
 
-      {mounted && consent === null && (
+      {mounted && consent === null && Boolean(GA_ID || META_PIXEL_ID) && (
         <aside
           aria-label="Privacy and analytics preferences"
           className={`fixed inset-x-0 z-40 mx-auto max-w-4xl px-3 sm:px-4 ${

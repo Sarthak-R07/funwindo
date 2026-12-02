@@ -9,11 +9,12 @@ import {
   rateLimitExceededResponse,
 } from "@/lib/api-helpers";
 import { releaseExpiredReservations } from "@/lib/availability";
-import { getEnv } from "@/lib/env";
+import { getEnv, isShowcasePreviewMode } from "@/lib/env";
 import { buildWhatsAppFallbackUrl } from "@/lib/notifications";
 import prisma from "@/lib/prisma";
 import { verifyAccessToken } from "@/lib/qr-token";
 import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
+import { getShowcaseConfirmationData } from "@/lib/showcase-server";
 
 export const dynamic = "force-dynamic";
 
@@ -45,6 +46,24 @@ export async function GET(
         },
         { status: 403 },
       );
+    }
+
+    if (isShowcasePreviewMode()) {
+      const showcase = await getShowcaseConfirmationData(cleanRef, rawToken);
+      if (!showcase) {
+        return NextResponse.json(
+          {
+            ok: false,
+            code: "FORBIDDEN",
+            error: "Valid booking access token is required",
+          },
+          { status: 403 },
+        );
+      }
+      return NextResponse.json({
+        ok: true,
+        booking: showcase.booking,
+      });
     }
 
     await releaseExpiredReservations(prisma);

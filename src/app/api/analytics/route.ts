@@ -6,6 +6,7 @@ import {
   parseJsonBody,
   rateLimitExceededResponse,
 } from "@/lib/api-helpers";
+import { isShowcasePreviewMode } from "@/lib/env";
 import prisma from "@/lib/prisma";
 import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
 
@@ -94,6 +95,9 @@ export async function POST(request: Request) {
 
   try {
     const data = analyticsEventSchema.parse(parsedJson.data);
+    if (isShowcasePreviewMode()) {
+      return NextResponse.json({ ok: true, mode: "showcase" }, { status: 201 });
+    }
 
     let verifiedListingId: string | null = null;
     if (data.listingId) {

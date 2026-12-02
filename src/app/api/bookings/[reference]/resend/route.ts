@@ -5,6 +5,7 @@ import {
   handleApiError,
   rateLimitExceededResponse,
 } from "@/lib/api-helpers";
+import { isShowcasePreviewMode } from "@/lib/env";
 import { sendBookingConfirmationNotifications } from "@/lib/notifications";
 import prisma from "@/lib/prisma";
 import { verifyAccessToken } from "@/lib/qr-token";
@@ -62,6 +63,17 @@ export async function POST(
           error: "Valid booking access token is required",
         },
         { status: 403 },
+      );
+    }
+
+    if (isShowcasePreviewMode()) {
+      return NextResponse.json(
+        {
+          ok: true,
+          mode: "showcase",
+          message: "Preview passes re-verified for display.",
+        },
+        { status: 200 },
       );
     }
 
