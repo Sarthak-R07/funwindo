@@ -193,9 +193,14 @@ export function isShowcasePreviewMode(): boolean {
   if (process.env.VITEST === "true") {
     return false;
   }
-  const hasExplicitDatabaseUrl = Boolean(process.env.DATABASE_URL?.trim());
+  const dbUrl = process.env.DATABASE_URL?.trim() || "";
+  const hasRemoteDatabase =
+    dbUrl.startsWith("postgresql://") || dbUrl.startsWith("postgres://");
+  if (process.env.VERCEL === "1" || Boolean(process.env.VERCEL_ENV)) {
+    return !hasRemoteDatabase;
+  }
   const nodeEnv = resolveNodeEnv(process.env.NODE_ENV);
-  return !hasExplicitDatabaseUrl && nodeEnv === "production";
+  return !dbUrl && nodeEnv === "production";
 }
 
 function getShowcasePreviewSecret(kind: "auth" | "qr"): string {

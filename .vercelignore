@@ -1,0 +1,10 @@
+.env
+.env.*
+.env*.local
+prisma/pglite-data
+prisma/pglite-test*
+node_modules
+.next
+out
+playwright-report
+test-results
