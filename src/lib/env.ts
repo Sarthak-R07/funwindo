@@ -205,9 +205,7 @@ export function isShowcasePreviewMode(): boolean {
 
 function getShowcasePreviewSecret(kind: "auth" | "qr"): string {
   const seed =
-    process.env.VERCEL_PROJECT_ID?.trim() ||
-    process.env.VERCEL_URL?.trim() ||
-    "funwindo-showcase-preview";
+    process.env.VERCEL_PROJECT_ID?.trim() || "funwindo-showcase-preview";
   return crypto
     .createHmac("sha256", `funwindo-${kind}-showcase-preview-v1`)
     .update(seed)

@@ -21,7 +21,7 @@ export const dynamic = "force-dynamic";
 
 const sandboxCompleteSchema = z.object({
   gatewayOrderId: z.string().trim().min(1, "gatewayOrderId is required").max(128),
-  accessToken: z.string().trim().min(1, "accessToken is required").max(256),
+  accessToken: z.string().trim().min(1, "accessToken is required").max(2048),
   simulateAction: z.enum(["CAPTURE", "FAIL"]),
   reason: z.string().trim().max(300).optional(),
 });
